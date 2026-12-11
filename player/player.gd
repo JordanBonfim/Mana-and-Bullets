@@ -84,17 +84,17 @@ func _ready() -> void:
 	
 
 
-func _unhandled_input(event: InputEvent) -> void:
+#func _unhandled_input(event: InputEvent) -> void:
 	#if event is InputEventMouseButton:
 		#if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			#camera_2d.zoom = clamp(camera_2d.zoom - Vector2(zoom_step, zoom_step), Vector2(min_zoom, min_zoom), Vector2(max_zoom, max_zoom))
 		#elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			#camera_2d.zoom = clamp(camera_2d.zoom + Vector2(zoom_step, zoom_step), Vector2(min_zoom, min_zoom), Vector2(max_zoom, max_zoom))
 
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_ESCAPE:
-			Messages.game_paused.emit()
-			get_tree().paused = true
+	#if event is InputEventKey and event.pressed:
+	#	if event.keycode == KEY_ESCAPE:
+	#		Messages.game_paused.emit()
+	#		get_tree().paused = true
 			
 	
 		## PARA DEBUG APENAS
@@ -132,6 +132,8 @@ func _physics_process(_delta: float) -> void:
 	# Vetor de entrada de movimento
 	var input_direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	
+	
+	
 	if input_direction != Vector2.ZERO:
 		velocity = input_direction * SPEED
 	else:
@@ -148,7 +150,12 @@ func _physics_process(_delta: float) -> void:
 		
 	# Atualiza o sprite
 	atualizar_animacao(input_direction)
-
+	
+	
+	
+	if Input.is_action_pressed("pause_game"):
+		Messages.game_paused.emit()
+		get_tree().paused = true
 
 func atualizar_animacao(input_direction: Vector2) -> void:
 	if not animated_sprite:
@@ -173,11 +180,12 @@ func take_damage(damage: int) -> void:
 	
 	hp -= damage
 	invicible_timer.start()
-	Messages.player_hit.emit(damage)
-	
-	if hp <= 0:
-		print("JOGADOR MORREU")
-		get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
+	print("PLAYER INVENCIVEL PARA DEBUG")
+	#Messages.player_hit.emit(damage)
+	#
+	#if hp <= 0:
+	#	print("JOGADOR MORREU")
+	#	get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
 
 
 func _check_level_up() -> void:
