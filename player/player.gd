@@ -180,12 +180,12 @@ func take_damage(damage: int) -> void:
 	
 	hp -= damage
 	invicible_timer.start()
-	print("PLAYER INVENCIVEL PARA DEBUG")
-	#Messages.player_hit.emit(damage)
-	#
-	#if hp <= 0:
-	#	print("JOGADOR MORREU")
-	#	get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
+	#print("PLAYER INVENCIVEL PARA DEBUG")
+	Messages.player_hit.emit(damage)
+	
+	if hp <= 0:
+		print("JOGADOR MORREU")
+		get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
 
 
 func _check_level_up() -> void:
