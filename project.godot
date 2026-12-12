@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Mana&Bullets"
-run/main_scene="uid://n6g3tqnh0ls0"
+run/main_scene="uid://bnnmvb81y1flu"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]

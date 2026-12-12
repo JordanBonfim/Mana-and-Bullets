@@ -68,6 +68,7 @@ func generate_upgrade(new_level, levels_gained) -> void:
 			new_card.upgrade_index = upgrades_selected[i]
 			new_card.upgrade_text = upgrades[upgrades_selected[i]]
 			new_card.upgrade_type = 0
+			new_card.card_index = i
 			h_box_container.add_child(new_card)
 			
 	elif (upgrade_type == 1):
@@ -91,8 +92,9 @@ func generate_upgrade(new_level, levels_gained) -> void:
 			new_card.upgrade_type = 1
 			new_card.upgrade_text = available_spells[spells_selected[i]]
 			new_card.upgrade_index = spells_selected[i]
+			new_card.card_index = i
 			h_box_container.add_child(new_card)
-	
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

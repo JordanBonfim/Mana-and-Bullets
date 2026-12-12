@@ -5,10 +5,13 @@ extends Control
 
 @export var upgrade_type:int = 0
 @export var upgrade_text:String = "upgrade"
-
 @export var upgrade_index:int = -1
+@export var card_index:int = -1
+
+
 @onready var upgrade_name: Label = $upgrade_name
 @onready var background: Sprite2D = $background
+@onready var texture_button: TextureButton = $TextureButton
 
 
 # Called when the node enters the scene tree for the first time.
@@ -21,10 +24,16 @@ func _ready() -> void:
 		#upgrade_name.text = available_spells[upgrade_index]
 	
 	
+	# por enquanto foco vai para a carta 1 (do meio)
+	# no futuro se tiver mais upgrades, terá que fazer conta
+	print(card_index)
+	if(card_index == 1):
+		texture_button.grab_focus()
+	
 	
 	upgrade_name.text = upgrade_text
 	
-	# no momento não temo sprite sheet de spells
+	# no momento não temos sprite sheet de spells
 	# então ficaria com o icone errado	
 	if(upgrade_type == 1): # verifica se e spell
 		background.frame = 29
@@ -36,6 +45,7 @@ func _ready() -> void:
 		background.frame = upgrade_index
 	else:
 		background.frame = 29
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -43,7 +53,6 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_texture_button_pressed() -> void:
-	
 	
 	if(upgrade_type == 0):
 		match upgrade_index:
@@ -66,4 +75,7 @@ func _on_texture_button_pressed() -> void:
 	Messages.upgrade_selected.emit()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
+
+func _on_focus_entered() -> void:
+	print("ENTROU NO FOCOOO")
 	pass # Replace with function body.
