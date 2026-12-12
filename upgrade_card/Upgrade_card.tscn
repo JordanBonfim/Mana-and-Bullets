@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cq5v5qx4f07e8"]
 
 [ext_resource type="Script" uid="uid://jw11dxmygetv" path="res://upgrade_card/upgrade_card.gd" id="1_yc3re"]
-[ext_resource type="Texture2D" uid="uid://qgrj6w3mka7q" path="res://upgrade_card/texture_button1.png" id="2_t7cm6"]
 [ext_resource type="Texture2D" uid="uid://swcqf7i2ne1i" path="res://upgrade_card/sprites/upgrades_sprite_sheet.png" id="2_yc3re"]
 [ext_resource type="Texture2D" uid="uid://ckh1ekbs0th5a" path="res://upgrade_card/texture_button2.png" id="3_r27j5"]
 
@@ -9,42 +8,57 @@
 font_size = 32
 
 [node name="UpgradeCard" type="Control" unique_id=1009723317]
-custom_minimum_size = Vector2(300, 600)
+custom_minimum_size = Vector2(320, 600)
 layout_mode = 3
-anchors_preset = 0
-offset_right = 300.0
-offset_bottom = 600.0
+anchor_right = 1.562
+anchor_bottom = 5.556
+offset_right = -2679.04
+offset_bottom = -5400.4805
 scale = Vector2(10, 10)
-size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_horizontal = 6
+size_flags_vertical = 6
 script = ExtResource("1_yc3re")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=713482493]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -144.19998
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17369941, 0, 0, 0.41960785)
 
 [node name="upgrade_name" type="Label" parent="." unique_id=1997649951]
 texture_filter = 2
 layout_mode = 0
-offset_left = -0.59999967
-offset_top = 452.09998
-offset_right = 299.99997
-offset_bottom = 533.1
+offset_top = 351.3
+offset_right = 319.99997
+offset_bottom = 432.3
+text = "Texto de teste"
 label_settings = SubResource("LabelSettings_bhunq")
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=2045719102]
-layout_mode = 0
-offset_left = 0.30000016
-offset_top = 148.2
-offset_right = 299.4
-offset_bottom = 452.2
-texture_normal = ExtResource("2_t7cm6")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_right = -128.0
+offset_bottom = 32.0
+grow_horizontal = 2
+scale = Vector2(10, 10)
+pivot_offset = Vector2(0, -2)
 texture_hover = ExtResource("3_r27j5")
 texture_focused = ExtResource("3_r27j5")
-stretch_mode = 0
 
 [node name="background" type="Sprite2D" parent="." unique_id=2067582701]
-position = Vector2(149.99998, 299.99997)
+position = Vector2(159.99998, 159.99998)
 scale = Vector2(9.999999, 9.999999)
 texture = ExtResource("2_yc3re")
+offset = Vector2(0, 2)
 hframes = 10
 vframes = 3
 
