@@ -7,6 +7,8 @@ const BULLET = preload("uid://c1jarv1c2wevn")
 #region CONFIGURAÇÕES & REFERÊNCIAS
 @export var smokeScene: PackedScene
 
+@export var aim_radius: float = 100.0
+
 @export_group("Stats da Arma")
 @export var fire_delay_seconds: float = 0.5
 @export var bullet_SPEED: int = 2200
@@ -15,15 +17,28 @@ const BULLET = preload("uid://c1jarv1c2wevn")
 @export var bullet_piercing_ammount: int = 1
 @export var bullet_spread: float = 0.0
 @export var projectiles_count: int = 1
+@export var last_aim_direction: Vector2
+@export var aim_position: Vector2
 
 @onready var muzzle: Marker2D = $muzzle
 @onready var fire_cooldown: Timer = $fire_cooldown
 @onready var firing_soundplayer: AudioStreamPlayer = $firing_soundplayer
+@onready var aim: Node2D = $Aim
 
 var ready_to_fire: bool = true
+
+var using_gamepad: bool = false
 #endregion
 
 
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		using_gamepad = false
+	elif event is InputEventJoypadMotion and abs(event.axis_value) > 0.2:
+		using_gamepad = true
+		
+		
 func _ready() -> void:
 	fire_cooldown.wait_time = fire_delay_seconds
 	fire_cooldown.one_shot = true
@@ -39,10 +54,27 @@ func _ready() -> void:
 	Messages.apply_fixed_bullet_damage_upgrade.connect(increase_damage_fixed)
 	Messages.increase_projectiles_ammount_upgrade.connect(increase_projectiles_ammount)
 
+		
 
-func _physics_process(_delta: float) -> void:
-	# Rotação da arma apontando para o mouse
-	look_at(get_global_mouse_position())
+
+func _process(_delta: float) -> void:
+	
+	
+	aim.visible = true
+	if using_gamepad:
+		var aiming_direction := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
+		aim_position = global_position+(aiming_direction * aim_radius)
+		if aiming_direction == Vector2.ZERO:
+			aim.visible = false
+			
+		
+	else:
+		# Rotação da arma apontando para o mouse
+		aim_position = get_global_mouse_position()
+		
+	look_at(aim_position)
+	aim.global_position = aim_position
+	
 	rotation_degrees = wrap(rotation_degrees, 0.0, 360.0)
 	
 	# Inverte a escala Y para não ficar de ponta-cabeça ao mirar para a esquerda

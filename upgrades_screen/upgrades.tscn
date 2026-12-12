@@ -33,6 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.765, 0.765)
 pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 40
 alignment = 1
 
 [node name="UpgradeCard" parent="Control/HBoxContainer" unique_id=2040108448 instance=ExtResource("1_jetx8")]

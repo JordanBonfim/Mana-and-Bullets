@@ -18,6 +18,7 @@ func _process(delta: float) -> void:
 
 func game_paused() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	resume_button.grab_focus.call_deferred()
 	visible = true
 
 func game_unpaused() -> void:

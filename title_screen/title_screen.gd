@@ -135,4 +135,5 @@ func _on_shotgun_select_pressed() -> void:
 		#player_weapon = Messages.get_player_weapon()
 		weapon_selected_sprite.scale = Vector2(8.0, 8.0)
 		
+		
 	pass # Replace with functon body.

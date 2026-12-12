@@ -283,7 +283,6 @@ texture = ExtResource("2_jabur")
 
 [node name="MainMenu" type="VBoxContainer" parent="Control" unique_id=1956770569]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -296,26 +295,32 @@ offset_right = 124.5
 offset_bottom = 113.5
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_right = NodePath("../../WeaponsMenu/shotgun_select")
+focus_mode = 2
 alignment = 1
 
 [node name="PlayButton" type="Button" parent="Control/MainMenu" unique_id=1093237076]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../WeaponsMenu/shotgun_select")
 text = "Play"
 
 [node name="SettingsButton" type="Button" parent="Control/MainMenu" unique_id=707723187]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../WeaponsMenu/shotgun_select")
 text = "Settings
 "
 
 [node name="ExitGameButton" type="Button" parent="Control/MainMenu" unique_id=1319622598]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../WeaponsMenu/shotgun_select")
 text = "EXIT GAME"
 
 [node name="SettingsMenu" type="VBoxContainer" parent="Control" unique_id=1324869122]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -369,7 +374,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=871607052]
+[node name="WeaponsMenu" type="HBoxContainer" parent="." unique_id=871607052]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -379,18 +384,20 @@ offset_right = -1344.6318
 offset_bottom = -650.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_right = NodePath("../Control/MainMenu/PlayButton")
+focus_mode = 2
 
-[node name="machine_pistol_select" type="Button" parent="HBoxContainer" unique_id=1232120859]
+[node name="machine_pistol_select" type="Button" parent="WeaponsMenu" unique_id=1232120859]
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("10_p7x7j")
 icon_alignment = 1
 expand_icon = true
 
-[node name="shotgun_select" type="Button" parent="HBoxContainer" unique_id=1870324914]
+[node name="shotgun_select" type="Button" parent="WeaponsMenu" unique_id=1870324914]
 layout_mode = 2
 size_flags_horizontal = 3
-keep_pressed_outside = true
+focus_neighbor_right = NodePath("../../Control/MainMenu/PlayButton")
 icon = ExtResource("11_4h7y4")
 icon_alignment = 1
 expand_icon = true
@@ -415,5 +422,5 @@ animation = &"machine_pistol"
 autoplay = "machine_pistol"
 
 [connection signal="pressed" from="Control/MainMenu/ExitGameButton" to="." method="_on_exit_game_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/machine_pistol_select" to="." method="_on_machine_pistol_select_pressed"]
-[connection signal="pressed" from="HBoxContainer/shotgun_select" to="." method="_on_shotgun_select_pressed"]
+[connection signal="pressed" from="WeaponsMenu/machine_pistol_select" to="." method="_on_machine_pistol_select_pressed"]
+[connection signal="pressed" from="WeaponsMenu/shotgun_select" to="." method="_on_shotgun_select_pressed"]
