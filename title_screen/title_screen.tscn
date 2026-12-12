@@ -553,7 +553,7 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_riqys")
 animation = &"reload_machine"
 autoplay = "machine_pistol"
-frame_progress = 0.34802803
+frame_progress = 0.3751836
 
 [connection signal="pressed" from="Control/MainMenu/ExitGameButton" to="." method="_on_exit_game_button_pressed"]
 [connection signal="pressed" from="WeaponsMenu/machine_pistol_select" to="." method="_on_machine_pistol_select_pressed"]

@@ -142,12 +142,11 @@ func show_credits_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	weapons_menu.visible = false
-	
 	main_menu.visible = false
 	settings_menu.visible = false
 	settings_menu.visible = false
 	credit_menu_control.visible = true
-	play_button.grab_focus()
+	back_to_main_menu_button2.grab_focus()
 	
 
 func _on_exit_game_button_pressed() -> void:
