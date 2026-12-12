@@ -202,7 +202,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.13149942, 0.13149942, 0.13149942, 1)
+color = Color(0.13333334, 0.13333334, 0.13333334, 1)
 
 [node name="TileMapContainer" type="Control" parent="Control" unique_id=1888564049]
 visible = false
@@ -312,6 +312,10 @@ focus_neighbor_left = NodePath("../../../WeaponsMenu/shotgun_select")
 text = "Settings
 "
 
+[node name="CreditsButton" type="Button" parent="Control/MainMenu" unique_id=184004303]
+layout_mode = 2
+text = "Credits"
+
 [node name="ExitGameButton" type="Button" parent="Control/MainMenu" unique_id=1319622598]
 unique_name_in_owner = true
 layout_mode = 2
@@ -373,6 +377,66 @@ text = "Resolution:"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="CreditMenuControl" type="Control" parent="Control" unique_id=1862536227]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -199.0
+offset_top = -233.0
+offset_right = 199.0
+offset_bottom = 233.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/CreditMenuControl" unique_id=1946920763]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 398.0
+offset_bottom = 466.0
+size_flags_vertical = 19
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="CreditMenu" type="VBoxContainer" parent="Control/CreditMenuControl" unique_id=454787948]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = -179.14072
+offset_right = 153.0
+offset_bottom = 179.14072
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/CreditMenuControl/CreditMenu" unique_id=1303261593]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+bbcode_enabled = true
+text = "[color=yellow][font_size=34] Jordan [/font_size][/color]
+[font_size=15] Lead Programmer  [/font_size]
+[font_size=15] Sound Designer  [/font_size]
+[font_size=15] Pixel Artist [/font_size]
+
+[color=yellow][font_size=34] Murillo [/font_size][/color]
+[font_size=15] Pixel Artist  [/font_size]
+[font_size=15] Programmer  [/font_size]"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="BackToMainMenuButton2" type="Button" parent="Control/CreditMenuControl/CreditMenu" unique_id=383132462]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Go back to menu
+"
 
 [node name="WeaponsMenu" type="HBoxContainer" parent="." unique_id=871607052]
 anchors_preset = 15

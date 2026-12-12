@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnnmvb81y1flu"]
 
 [ext_resource type="Script" uid="uid://s0doxydo5s8a" path="res://initial_screen/initial_screen.gd" id="1_uhqus"]
-[ext_resource type="Texture2D" uid="uid://xv0161p6jgil" path="res://assets/cover.png" id="2_mwlh8"]
+[ext_resource type="Texture2D" uid="uid://mygla24iywsf" path="res://initial_screen/1280px-UTFPR_logo.svg.png" id="2_uhqus"]
 
 [node name="InitialScreen" type="CanvasLayer" unique_id=1113243332]
 script = ExtResource("1_uhqus")
@@ -20,7 +20,6 @@ size_flags_vertical = 6
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-color = Color(0, 0, 0, 1)
 
 [node name="Control" type="Control" parent="Control" unique_id=694572052]
 layout_mode = 1
@@ -37,10 +36,12 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Cover" type="Sprite2D" parent="Control/Control" unique_id=550414414]
-texture = ExtResource("2_mwlh8")
+texture_filter = 2
+scale = Vector2(0.6625, 0.6625)
+texture = ExtResource("2_uhqus")
 
 [node name="go_to_title_timer" type="Timer" parent="." unique_id=1725862777]
-wait_time = 2.0
+wait_time = 5.0
 one_shot = true
 
 [connection signal="timeout" from="go_to_title_timer" to="." method="_on_go_to_title_timer_timeout"]
