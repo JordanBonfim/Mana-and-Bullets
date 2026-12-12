@@ -13,6 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://c7by83d38bdbh" path="res://title_screen/logocima.png" id="10_jabur"]
 [ext_resource type="Texture2D" uid="uid://43lsh10w8y3m" path="res://weapons/machine_pistol/machine_pistol_1.png" id="10_p7x7j"]
 [ext_resource type="Texture2D" uid="uid://c0k7lsahhprnw" path="res://weapons/shotgun/shotgun.png" id="11_4h7y4"]
+[ext_resource type="Texture2D" uid="uid://bucrc4lwp3poj" path="res://weapons/machine_pistol/reload1.png" id="14_47vnn"]
+[ext_resource type="Texture2D" uid="uid://dyvrrq0arfdgh" path="res://weapons/machine_pistol/reload2.png" id="15_u0nof"]
+[ext_resource type="Texture2D" uid="uid://t4511tsqrifb" path="res://weapons/machine_pistol/reload3.png" id="16_ilk26"]
+[ext_resource type="Texture2D" uid="uid://b3pximnkurege" path="res://weapons/machine_pistol/reload4.png" id="17_8b01o"]
+[ext_resource type="Texture2D" uid="uid://d1wpub6dngtmf" path="res://weapons/shotgun/shotgun32x32.png" id="18_sybbf"]
 
 [sub_resource type="Gradient" id="Gradient_dxpbd"]
 offsets = PackedFloat32Array(0.47536945, 1)
@@ -175,8 +180,72 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
+"texture": ExtResource("14_47vnn")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_u0nof")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_ilk26")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_8b01o")
+}, {
+"duration": 0.7,
+"texture": ExtResource("14_47vnn")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_u0nof")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_ilk26")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_8b01o")
+}, {
+"duration": 10.0,
+"texture": ExtResource("10_p7x7j")
+}],
+"loop": 1,
+"name": &"reload_machine",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.7,
+"texture": ExtResource("14_47vnn")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_u0nof")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_ilk26")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_8b01o")
+}, {
+"duration": 0.7,
+"texture": ExtResource("14_47vnn")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_u0nof")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_ilk26")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_8b01o")
+}, {
+"duration": 10.0,
 "texture": ExtResource("11_4h7y4")
+}],
+"loop": 1,
+"name": &"reload_shotgun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_sybbf")
 }],
 "loop": 1,
 "name": &"shotgun",
@@ -480,10 +549,11 @@ texture = ExtResource("10_jabur")
 
 [node name="weapon_selected_sprite" type="AnimatedSprite2D" parent="." unique_id=2053595310]
 position = Vector2(451.00003, 708)
-scale = Vector2(5, 5)
+scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_riqys")
-animation = &"machine_pistol"
+animation = &"reload_machine"
 autoplay = "machine_pistol"
+frame_progress = 0.34802803
 
 [connection signal="pressed" from="Control/MainMenu/ExitGameButton" to="." method="_on_exit_game_button_pressed"]
 [connection signal="pressed" from="WeaponsMenu/machine_pistol_select" to="." method="_on_machine_pistol_select_pressed"]
