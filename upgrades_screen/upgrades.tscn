@@ -23,17 +23,18 @@ color = Color(0, 0, 0, 0.36862746)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1206469341]
 layout_mode = 1
-anchors_preset = 14
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = -180.0
-offset_bottom = 180.0
+offset_left = -644.6145
+offset_top = -300.0
+offset_right = 644.6145
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.765, 0.765)
 pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_constants/separation = 40
 alignment = 1
 
 [node name="UpgradeCard" parent="Control/HBoxContainer" unique_id=2040108448 instance=ExtResource("1_jetx8")]
