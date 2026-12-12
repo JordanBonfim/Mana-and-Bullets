@@ -77,7 +77,7 @@ func _ready() -> void:
 	# MUDAR NO FUTURO PARA PEGAR DAS CONFIGURAÇÕES SALVAS DO USUÁRIO
 	resolution_options.select(3)
 	window_mode_options.select(1)
-	change_window_mode(1)
+	#change_window_mode(1)
 	
 func change_window_mode(index:int) -> void:
 	match window_mode_options.selected:
