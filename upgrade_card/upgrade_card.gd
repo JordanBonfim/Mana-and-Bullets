@@ -28,7 +28,9 @@ func _ready() -> void:
 	# no futuro se tiver mais upgrades, terá que fazer conta
 	print(card_index)
 	if(card_index == 1):
-		texture_button.grab_focus()
+		texture_button.grab_focus.call_deferred()
+	
+	texture_button.mouse_entered.connect(texture_button.grab_focus)
 	
 	
 	upgrade_name.text = upgrade_text
@@ -74,8 +76,3 @@ func _on_texture_button_pressed() -> void:
 	print("Upgrade selecionado: ", upgrade_text)
 	Messages.upgrade_selected.emit()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-
-
-func _on_focus_entered() -> void:
-	print("ENTROU NO FOCOOO")
-	pass # Replace with function body.
