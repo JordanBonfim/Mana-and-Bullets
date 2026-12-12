@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cq5v5qx4f07e8"]
 
 [ext_resource type="Script" uid="uid://jw11dxmygetv" path="res://upgrade_card/upgrade_card.gd" id="1_yc3re"]
-[ext_resource type="Texture2D" uid="uid://ct3ly62um7cut" path="res://upgrade_card/sprites/upgradeBG.png" id="2_yc3re"]
+[ext_resource type="Texture2D" uid="uid://swcqf7i2ne1i" path="res://upgrade_card/sprites/upgrades_sprite_sheet.png" id="2_yc3re"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
 font_size = 32
@@ -24,15 +24,18 @@ script = ExtResource("1_yc3re")
 position = Vector2(150, 300)
 scale = Vector2(10, 10)
 texture = ExtResource("2_yc3re")
+hframes = 10
+vframes = 3
 
 [node name="upgrade_name" type="Label" parent="." unique_id=1997649951]
 texture_filter = 2
 layout_mode = 0
-offset_left = 2.7000027
-offset_top = 452.7
-offset_right = 300.0
-offset_bottom = 515.80005
+offset_left = -0.59999967
+offset_top = 452.09998
+offset_right = 299.99997
+offset_bottom = 533.1
 label_settings = SubResource("LabelSettings_bhunq")
+horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1916189819]
