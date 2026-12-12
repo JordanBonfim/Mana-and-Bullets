@@ -4,14 +4,13 @@ extends CanvasLayer
 
 const TITLE_SCREEN = preload("uid://n6g3tqnh0ls0")
 
+
 @onready var cover: Sprite2D = $Control/Control/Cover
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+
 	go_to_title_timer.start()
-		
-	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
