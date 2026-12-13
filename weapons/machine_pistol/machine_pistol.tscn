@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dyvrrq0arfdgh" path="res://weapons/machine_pistol/reload2.png" id="4_fhpjx"]
 [ext_resource type="Texture2D" uid="uid://t4511tsqrifb" path="res://weapons/machine_pistol/reload3.png" id="5_p5g75"]
 [ext_resource type="Texture2D" uid="uid://b3pximnkurege" path="res://weapons/machine_pistol/reload4.png" id="6_f0y2s"]
+[ext_resource type="PackedScene" uid="uid://baidmslq3gp75" path="res://Aim/aim.tscn" id="8_fhpjx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sjk5h"]
 animations = [{
@@ -63,5 +64,10 @@ stream = ExtResource("3_ugyf3")
 [node name="reload_timer" type="Timer" parent="." unique_id=1179860163]
 wait_time = 1.087
 one_shot = true
+
+[node name="Aim" parent="." unique_id=926235812 instance=ExtResource("8_fhpjx")]
+z_index = 88
+z_as_relative = false
+scale = Vector2(0.8, 0.8)
 
 [connection signal="timeout" from="reload_timer" to="." method="_on_reload_timer_timeout"]

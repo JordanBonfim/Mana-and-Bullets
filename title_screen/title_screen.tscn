@@ -13,6 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://c7by83d38bdbh" path="res://title_screen/logocima.png" id="10_jabur"]
 [ext_resource type="Texture2D" uid="uid://43lsh10w8y3m" path="res://weapons/machine_pistol/machine_pistol_1.png" id="10_p7x7j"]
 [ext_resource type="Texture2D" uid="uid://c0k7lsahhprnw" path="res://weapons/shotgun/shotgun.png" id="11_4h7y4"]
+[ext_resource type="Texture2D" uid="uid://bucrc4lwp3poj" path="res://weapons/machine_pistol/reload1.png" id="14_47vnn"]
+[ext_resource type="Texture2D" uid="uid://dyvrrq0arfdgh" path="res://weapons/machine_pistol/reload2.png" id="15_u0nof"]
+[ext_resource type="Texture2D" uid="uid://t4511tsqrifb" path="res://weapons/machine_pistol/reload3.png" id="16_ilk26"]
+[ext_resource type="Texture2D" uid="uid://b3pximnkurege" path="res://weapons/machine_pistol/reload4.png" id="17_8b01o"]
+[ext_resource type="Texture2D" uid="uid://d1wpub6dngtmf" path="res://weapons/shotgun/shotgun32x32.png" id="18_sybbf"]
 
 [sub_resource type="Gradient" id="Gradient_dxpbd"]
 offsets = PackedFloat32Array(0.47536945, 1)
@@ -175,8 +180,72 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
+"texture": ExtResource("14_47vnn")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_u0nof")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_ilk26")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_8b01o")
+}, {
+"duration": 0.7,
+"texture": ExtResource("14_47vnn")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_u0nof")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_ilk26")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_8b01o")
+}, {
+"duration": 10.0,
+"texture": ExtResource("10_p7x7j")
+}],
+"loop": 1,
+"name": &"reload_machine",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.7,
+"texture": ExtResource("14_47vnn")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_u0nof")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_ilk26")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_8b01o")
+}, {
+"duration": 0.7,
+"texture": ExtResource("14_47vnn")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_u0nof")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_ilk26")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_8b01o")
+}, {
+"duration": 10.0,
 "texture": ExtResource("11_4h7y4")
+}],
+"loop": 1,
+"name": &"reload_shotgun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_sybbf")
 }],
 "loop": 1,
 "name": &"shotgun",
@@ -202,7 +271,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.13149942, 0.13149942, 0.13149942, 1)
+color = Color(0.13333334, 0.13333334, 0.13333334, 1)
 
 [node name="TileMapContainer" type="Control" parent="Control" unique_id=1888564049]
 visible = false
@@ -283,7 +352,6 @@ texture = ExtResource("2_jabur")
 
 [node name="MainMenu" type="VBoxContainer" parent="Control" unique_id=1956770569]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -296,26 +364,36 @@ offset_right = 124.5
 offset_bottom = 113.5
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_right = NodePath("../../WeaponsMenu/shotgun_select")
+focus_mode = 2
 alignment = 1
 
 [node name="PlayButton" type="Button" parent="Control/MainMenu" unique_id=1093237076]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../WeaponsMenu/shotgun_select")
 text = "Play"
 
 [node name="SettingsButton" type="Button" parent="Control/MainMenu" unique_id=707723187]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../WeaponsMenu/shotgun_select")
 text = "Settings
 "
+
+[node name="CreditsButton" type="Button" parent="Control/MainMenu" unique_id=184004303]
+layout_mode = 2
+text = "Credits"
 
 [node name="ExitGameButton" type="Button" parent="Control/MainMenu" unique_id=1319622598]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../WeaponsMenu/shotgun_select")
 text = "EXIT GAME"
 
 [node name="SettingsMenu" type="VBoxContainer" parent="Control" unique_id=1324869122]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -369,7 +447,67 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=871607052]
+[node name="CreditMenuControl" type="Control" parent="Control" unique_id=1862536227]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -199.0
+offset_top = -233.0
+offset_right = 199.0
+offset_bottom = 233.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/CreditMenuControl" unique_id=1946920763]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 398.0
+offset_bottom = 466.0
+size_flags_vertical = 19
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="CreditMenu" type="VBoxContainer" parent="Control/CreditMenuControl" unique_id=454787948]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = -179.14072
+offset_right = 153.0
+offset_bottom = 179.14072
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/CreditMenuControl/CreditMenu" unique_id=1303261593]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+bbcode_enabled = true
+text = "[color=yellow][font_size=34] Jordan [/font_size][/color]
+[font_size=15] Lead Programmer  [/font_size]
+[font_size=15] Sound Designer  [/font_size]
+[font_size=15] Pixel Artist [/font_size]
+
+[color=yellow][font_size=34] Murillo [/font_size][/color]
+[font_size=15] Pixel Artist  [/font_size]
+[font_size=15] Programmer  [/font_size]"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="BackToMainMenuButton2" type="Button" parent="Control/CreditMenuControl/CreditMenu" unique_id=383132462]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Go back to menu
+"
+
+[node name="WeaponsMenu" type="HBoxContainer" parent="." unique_id=871607052]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -379,18 +517,20 @@ offset_right = -1344.6318
 offset_bottom = -650.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_right = NodePath("../Control/MainMenu/PlayButton")
+focus_mode = 2
 
-[node name="machine_pistol_select" type="Button" parent="HBoxContainer" unique_id=1232120859]
+[node name="machine_pistol_select" type="Button" parent="WeaponsMenu" unique_id=1232120859]
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("10_p7x7j")
 icon_alignment = 1
 expand_icon = true
 
-[node name="shotgun_select" type="Button" parent="HBoxContainer" unique_id=1870324914]
+[node name="shotgun_select" type="Button" parent="WeaponsMenu" unique_id=1870324914]
 layout_mode = 2
 size_flags_horizontal = 3
-keep_pressed_outside = true
+focus_neighbor_right = NodePath("../../Control/MainMenu/PlayButton")
 icon = ExtResource("11_4h7y4")
 icon_alignment = 1
 expand_icon = true
@@ -409,11 +549,12 @@ texture = ExtResource("10_jabur")
 
 [node name="weapon_selected_sprite" type="AnimatedSprite2D" parent="." unique_id=2053595310]
 position = Vector2(451.00003, 708)
-scale = Vector2(5, 5)
+scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_riqys")
-animation = &"machine_pistol"
+animation = &"reload_machine"
 autoplay = "machine_pistol"
+frame_progress = 0.3751836
 
 [connection signal="pressed" from="Control/MainMenu/ExitGameButton" to="." method="_on_exit_game_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/machine_pistol_select" to="." method="_on_machine_pistol_select_pressed"]
-[connection signal="pressed" from="HBoxContainer/shotgun_select" to="." method="_on_shotgun_select_pressed"]
+[connection signal="pressed" from="WeaponsMenu/machine_pistol_select" to="." method="_on_machine_pistol_select_pressed"]
+[connection signal="pressed" from="WeaponsMenu/shotgun_select" to="." method="_on_shotgun_select_pressed"]

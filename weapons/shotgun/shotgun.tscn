@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c0q6f5t0tt6xr" path="res://weapons/reload/reload2.png" id="5_0eq7a"]
 [ext_resource type="Texture2D" uid="uid://spjfwcl23lrp" path="res://weapons/reload/reload3.png" id="6_6v52m"]
 [ext_resource type="Texture2D" uid="uid://brb7vdv4k5uqw" path="res://weapons/reload/reload4.png" id="7_t2jr7"]
+[ext_resource type="PackedScene" uid="uid://baidmslq3gp75" path="res://Aim/aim.tscn" id="8_0eq7a"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
 animations = [{
@@ -60,5 +61,10 @@ animation = &"reload"
 
 [node name="reload_timer" type="Timer" parent="." unique_id=693374846]
 one_shot = true
+
+[node name="Aim" parent="." unique_id=926235812 instance=ExtResource("8_0eq7a")]
+z_index = 88
+z_as_relative = false
+scale = Vector2(0.8, 0.8)
 
 [connection signal="timeout" from="reload_timer" to="." method="_on_reload_timer_timeout"]

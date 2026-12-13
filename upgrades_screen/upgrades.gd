@@ -12,18 +12,18 @@ var random = RandomNumberGenerator.new()
 const upgrades : Array[String] = [
 	"+1 Piercing shot",
 	"5% more fire-rate",
-	"10% damage increase",	
+	"20% damage increase",	
 	"+1 projectiles"
 	]
-var upgrades_selected : Array[int] = []
-
 
 @export var available_spells : Array[String] = [
-	"Fire-ball",
+	"Fire-ball", 
 	"Ice-shard",
 	"Lightning",
 	"Singularity"
 ]
+
+var upgrades_selected : Array[int] = []
 var spells_selected : Array[int] = []
 
 # Called when the node enters the scene tree for the first time.
@@ -64,9 +64,11 @@ func generate_upgrade(new_level, levels_gained) -> void:
 			print("for 2 i:",i)
 			
 			var new_card = UPGRADE_CARD.instantiate()
-			new_card.available_upgrades = upgrades
+			#new_card.available_upgrades = upgrades
 			new_card.upgrade_index = upgrades_selected[i]
+			new_card.upgrade_text = upgrades[upgrades_selected[i]]
 			new_card.upgrade_type = 0
+			new_card.card_index = i
 			h_box_container.add_child(new_card)
 			
 	elif (upgrade_type == 1):
@@ -86,11 +88,13 @@ func generate_upgrade(new_level, levels_gained) -> void:
 			print("for 2 i:",i)
 			
 			var new_card = UPGRADE_CARD.instantiate()
-			new_card.available_spells = available_spells
+			#new_card.available_spells = available_spells
 			new_card.upgrade_type = 1
+			new_card.upgrade_text = available_spells[spells_selected[i]]
 			new_card.upgrade_index = spells_selected[i]
+			new_card.card_index = i
 			h_box_container.add_child(new_card)
-	
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

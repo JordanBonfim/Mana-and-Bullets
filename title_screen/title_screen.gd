@@ -4,20 +4,32 @@ extends CanvasLayer
 # Menus
 @onready var main_menu: VBoxContainer = %MainMenu
 @onready var settings_menu: VBoxContainer = %SettingsMenu
+@onready var credit_menu_control: Control = $Control/CreditMenuControl
 
 # Buttons
+#Main menu
 @onready var play_button: Button = %PlayButton
 @onready var settings_button: Button = %SettingsButton
+@onready var machine_pistol_select: Button = $HBoxContainer/machine_pistol_select
+@onready var shotgun_select: Button = $HBoxContainer/shotgun_select
+@onready var credits_button: Button = $Control/MainMenu/CreditsButton
+
+#Weapons menu
+@onready var weapons_menu: HBoxContainer = $WeaponsMenu
+@onready var weapon_selected_sprite: AnimatedSprite2D = $weapon_selected_sprite
+
+#Settings menu
 @onready var back_to_main_menu_button: Button = %BackToMainMenuButton
 @onready var apply_settings_button: Button = %ApplySettingsButton
-
-
 @onready var resolution_options: OptionButton = %ResolutionOptions
 @onready var window_mode_options: OptionButton = %WindowModeOptions
 
-@onready var weapon_selected_sprite: AnimatedSprite2D = $weapon_selected_sprite
-@onready var machine_pistol_select: Button = $HBoxContainer/machine_pistol_select
-@onready var shotgun_select: Button = $HBoxContainer/shotgun_select
+
+#Credits menu
+@onready var back_to_main_menu_button2: Button = %BackToMainMenuButton2
+
+
+
 
 var current_window_mode = "windowed"
 
@@ -36,10 +48,10 @@ func _ready() -> void:
 	var player_weapon = Messages.get_player_weapon()
 	match player_weapon:
 		0:
-			weapon_selected_sprite.play("shotgun")
+			weapon_selected_sprite.play("reload_shotgun")
 			weapon_selected_sprite.scale = Vector2(8.0, 8.0)
 		1: #machine pistol
-			weapon_selected_sprite.play("machine_pistol")
+			weapon_selected_sprite.play("reload_machine")
 			weapon_selected_sprite.scale = Vector2(5.0, 5.0)
 			
 	for resolution in resolutions:
@@ -56,7 +68,10 @@ func _ready() -> void:
 	show_main_menu()
 	play_button.pressed.connect(switch_to_play_scene)
 	settings_button.pressed.connect(show_settings_menu)
+	credits_button.pressed.connect(show_credits_menu)
+	
 	back_to_main_menu_button.pressed.connect(show_main_menu)
+	back_to_main_menu_button2.pressed.connect(show_main_menu)
 	
 	window_mode_options.item_selected.connect(change_window_mode)
 	resolution_options.item_selected.connect(change_window_resolution)
@@ -64,7 +79,7 @@ func _ready() -> void:
 	# MUDAR NO FUTURO PARA PEGAR DAS CONFIGURAÇÕES SALVAS DO USUÁRIO
 	resolution_options.select(3)
 	window_mode_options.select(1)
-	change_window_mode(1)
+	#change_window_mode(1)
 	
 func change_window_mode(index:int) -> void:
 	match window_mode_options.selected:
@@ -102,19 +117,36 @@ func _process(delta: float) -> void:
 func switch_to_play_scene() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	get_tree().change_scene_to_file("res://levels/level1.tscn")
-	pass
 	
 func show_settings_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	weapons_menu.visible = false
+	
 	main_menu.visible = false
 	settings_menu.visible = true
+	credit_menu_control.visible = false
 	back_to_main_menu_button.grab_focus()
 	
 func show_main_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	weapons_menu.visible = true
+	
 	main_menu.visible = true
 	settings_menu.visible = false
+	credit_menu_control.visible = false
 	play_button.grab_focus()
+
+func show_credits_menu() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	weapons_menu.visible = false
+	main_menu.visible = false
+	settings_menu.visible = false
+	settings_menu.visible = false
+	credit_menu_control.visible = true
+	back_to_main_menu_button2.grab_focus()
 	
 
 func _on_exit_game_button_pressed() -> void:
@@ -124,15 +156,15 @@ func _on_exit_game_button_pressed() -> void:
 func _on_machine_pistol_select_pressed() -> void:
 	if(Messages.get_player_weapon() != 1):
 		Messages.set_player_weapon(1)
-		weapon_selected_sprite.play("machine_pistol")
+		weapon_selected_sprite.play("reload_machine")
 		weapon_selected_sprite.scale = Vector2(5.0, 5.0)
 
 
 func _on_shotgun_select_pressed() -> void:
 	if(Messages.get_player_weapon() != 0):
 		Messages.set_player_weapon(0)
-		weapon_selected_sprite.play("shotgun")
+		weapon_selected_sprite.play("reload_shotgun")
+		
 		#player_weapon = Messages.get_player_weapon()
 		weapon_selected_sprite.scale = Vector2(8.0, 8.0)
 		
-	pass # Replace with functon body.
