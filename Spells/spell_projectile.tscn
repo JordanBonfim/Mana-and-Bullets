@@ -17,7 +17,8 @@ script = ExtResource("1_kcfer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=219799833]
 sprite_frames = ExtResource("2_kcfer")
-animation = &"fireball"
+animation = &"lightning"
+frame_progress = 0.7530818
 
 [node name="Projectile_lifetime" type="Timer" parent="." unique_id=41050234]
 one_shot = true
