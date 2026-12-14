@@ -1,8 +1,6 @@
 extends Weapon
 
-@export var magazine_size: int = 9
-@export var currentAmmo: int = 9
-@export var bullets_consumed_per_shot: int = 1
+
 
 @onready var reload_timer: Timer = $reload_timer
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -10,6 +8,9 @@ extends Weapon
 
 func _ready() -> void:
 	super._ready()
+	magazine_size = 9
+	currentAmmo = 9
+	bullets_consumed_per_shot = 1
 	animated_sprite_2d.play("default")
 	Messages.ammo_changed.emit(currentAmmo, magazine_size)
 

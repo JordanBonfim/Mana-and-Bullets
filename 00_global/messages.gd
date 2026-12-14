@@ -54,6 +54,10 @@ signal apply_percentage_fire_rate_upgrade(decrease_ammount)
 @warning_ignore("unused_signal") # Multiple shot
 signal increase_projectiles_ammount_upgrade(ammount)
 
+@warning_ignore("unused_signal") # increase max ammo
+signal increase_max_ammo_upgrade(ammount)
+
+
 @warning_ignore("unused_signal") 
 signal upgrade_selected()
 

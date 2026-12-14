@@ -13,7 +13,8 @@ const upgrades : Array[String] = [
 	"+1 Piercing shot",
 	"5% more fire-rate",
 	"15% damage increase",	
-	"+1 projectiles"
+	"+1 projectiles",
+	"+3 max ammo"
 	]
 
 @export var available_spells : Array[String] = [

@@ -42,7 +42,7 @@ func _ready() -> void:
 		return
 	
 	
-	var available_backgrounds: Array = [0,1,2]
+	var available_backgrounds: Array = [0,1,2,3,4]
 	if(upgrade_index in available_backgrounds):
 		background.frame = upgrade_index
 	else:
@@ -69,6 +69,9 @@ func _on_texture_button_pressed() -> void:
 				
 			3: #  projectiles increase
 				Messages.increase_projectiles_ammount_upgrade.emit(1)
+			
+			4: #  increase max ammo
+				Messages.increase_max_ammo_upgrade.emit(3)
 				
 	elif(upgrade_type == 1):
 		Messages.spell_selected.emit(upgrade_index)
