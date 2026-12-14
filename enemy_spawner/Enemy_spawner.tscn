@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bb7bgn63h7lk2" path="res://enemy_spawner/enemy_spawner.gd" id="1_6b7u1"]
 [ext_resource type="PackedScene" uid="uid://bskrtlj4ec1fy" path="res://Enemy/cyan_slime/cyan_slime.tscn" id="2_bh0xy"]
+[ext_resource type="PackedScene" uid="uid://c3ixwmpe3bgoe" path="res://Enemy/ultra_mage/ultra_mage.tscn" id="3_sdurj"]
 
 [node name="EnemySpawner" type="Node2D" unique_id=1349388475]
 script = ExtResource("1_6b7u1")
-enemy_prefab = ExtResource("2_bh0xy")
+cyan_slime = ExtResource("2_bh0xy")
+ultra_mage = ExtResource("3_sdurj")
 
 [node name="Timer" type="Timer" parent="." unique_id=701399739]
 autostart = true

@@ -103,7 +103,6 @@ func _process(delta: float) -> void:
 				
 				2: # lightning
 					var lightning = SPELL_PROJECTILE.instantiate()
-					var direction_to_enemy = (enemy_position - marker_2d.global_position).normalized()
 					lightning.global_position = enemy_position
 					lightning.spell_type = spell_type
 					lightning.shocking_time_seconds = shocking_time_seconds

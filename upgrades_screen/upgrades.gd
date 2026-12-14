@@ -49,19 +49,19 @@ func generate_upgrade(new_level, levels_gained) -> void:
 		upgrade_type = random.randi_range(0, 1)
 	
 	if(upgrade_type == 0):
-		print("generating weapon upgrades")
+		#print("generating weapon upgrades")
 		for i in range(0,upgrades_number):
-			print("for 1 i:",i)
+			#print("for 1 i:",i)
 			var n = random.randi_range(0,upgrades.size()-1)
 			while(n in upgrades_selected):
 				n = random.randi_range(0,upgrades.size()-1)
 			upgrades_selected.append(n)
-			print("n:", n)
-			print("array:", upgrades_selected)
+			#print("n:", n)
+			#print("array:", upgrades_selected)
 		
-		print("upgrades_selected[]", upgrades_selected)
+		#print("upgrades_selected[]", upgrades_selected)
 		for i in range(upgrades_selected.size()):
-			print("for 2 i:",i)
+			#print("for 2 i:",i)
 			
 			var new_card = UPGRADE_CARD.instantiate()
 			#new_card.available_upgrades = upgrades
@@ -72,20 +72,20 @@ func generate_upgrade(new_level, levels_gained) -> void:
 			h_box_container.add_child(new_card)
 			
 	elif (upgrade_type == 1):
-		print("generating spells upgrades")
+		#print("generating spells upgrades")
 		spells_slots = spells_slots-1
 		for i in range(0,upgrades_number):
-			print("for 1 i:",i)
+			#print("for 1 i:",i)
 			var n = random.randi_range(0,available_spells.size()-1)
 			while(n in spells_selected):
 				n = random.randi_range(0,available_spells.size()-1)
 			spells_selected.append(n)
-			print("n:", n)
-			print("array:", spells_selected)
+			#print("n:", n)
+			#print("array:", spells_selected)
 		
-		print("upgrades_selected[]", spells_selected)
+		#print("upgrades_selected[]", spells_selected)
 		for i in range(spells_selected.size()):
-			print("for 2 i:",i)
+			#print("for 2 i:",i)
 			
 			var new_card = UPGRADE_CARD.instantiate()
 			#new_card.available_spells = available_spells
