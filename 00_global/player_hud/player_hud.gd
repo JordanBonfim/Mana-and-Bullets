@@ -19,6 +19,8 @@ const HEART = preload("uid://bc5rbt6ehg1kl")
 const HUD_SPELL = preload("uid://dycegt5fdtgus")
 @onready var spell_hbox_container: HBoxContainer = $Control/spell_Hbox_container
 
+@onready var left_virtual_joystick: VirtualJoystick = $Control/left_VirtualJoystick
+@onready var right_virtual_joystick: VirtualJoystick = $Control/right_VirtualJoystick
 
 var spells_number: int = 2
 var assigned_spells: int = 0
@@ -40,6 +42,10 @@ func _ready() -> void:
 	for i in range(spells_number):
 		var spell = HUD_SPELL.instantiate()
 		spell_hbox_container.add_child(spell)
+	
+	if not (OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")):
+		left_virtual_joystick.visible = false
+		right_virtual_joystick.visible = false
 		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

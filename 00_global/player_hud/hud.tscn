@@ -133,3 +133,32 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(59, 0)
 layout_direction = 2
 theme_override_constants/separation = 76
+
+[node name="left_VirtualJoystick" type="VirtualJoystick" parent="Control" unique_id=2065152645]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -456.0
+offset_right = 568.94116
+grow_vertical = 0
+joystick_size = 300.0
+tip_size = 100.0
+
+[node name="right_VirtualJoystick" type="VirtualJoystick" parent="Control" unique_id=450705376]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -568.94116
+offset_top = -456.0
+grow_horizontal = 0
+grow_vertical = 0
+joystick_size = 300.0
+tip_size = 100.0
+action_left = &"aim_left"
+action_right = &"aim_right"
+action_up = &"aim_up"
+action_down = &"aim_down"

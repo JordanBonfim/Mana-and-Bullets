@@ -15,7 +15,11 @@ func _ready() -> void:
 	Messages.game_unpaused.connect(unpause_game)
 	
 	Messages.game_ended.connect(end_game)
-	pass # Replace with function body.
+	
+	if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		Input.set_emulate_mouse_from_touch(false)
+
+		
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

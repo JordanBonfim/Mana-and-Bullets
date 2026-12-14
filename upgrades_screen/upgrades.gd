@@ -38,7 +38,7 @@ func _ready() -> void:
 		
 func generate_upgrade(new_level, levels_gained) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	
+	Input.set_emulate_mouse_from_touch(true)
 	for child in h_box_container.get_children():
 		child.queue_free()
 	upgrades_selected.clear()
