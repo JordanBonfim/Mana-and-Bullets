@@ -35,10 +35,9 @@ func _ready() -> void:
 	
 	upgrade_name.text = upgrade_text
 	
-	# no momento não temos sprite sheet de spells
-	# então ficaria com o icone errado	
+
 	if(upgrade_type == 1): # verifica se e spell
-		background.frame = 29
+		background.frame = upgrade_index + 10
 		return
 	
 	

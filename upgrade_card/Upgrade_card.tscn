@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cq5v5qx4f07e8"]
 
 [ext_resource type="Script" uid="uid://jw11dxmygetv" path="res://upgrade_card/upgrade_card.gd" id="1_yc3re"]
-[ext_resource type="Texture2D" uid="uid://swcqf7i2ne1i" path="res://upgrade_card/sprites/upgrades_sprite_sheet.png" id="2_yc3re"]
+[ext_resource type="Texture2D" uid="uid://b4ryaegwphljk" path="res://upgrade_card/sprites/upgrades_sprite_sheet.png" id="2_yc3re"]
 [ext_resource type="Texture2D" uid="uid://ckh1ekbs0th5a" path="res://upgrade_card/texture_button2.png" id="3_r27j5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
