@@ -13,6 +13,8 @@ func _ready() -> void:
 	
 	Messages.game_paused.connect(pause_game)
 	Messages.game_unpaused.connect(unpause_game)
+	
+	Messages.game_ended.connect(end_game)
 	pass # Replace with function body.
 
 
@@ -28,7 +30,9 @@ func _on_audio_stream_player_finished() -> void:
 func pause_game(l: int, i: int) -> void:
 	get_tree().paused = true
 
-
+func end_game(code: int, text: String) -> void:
+	get_tree().paused = true
+	
 func unpause_game() -> void:
 	get_tree().paused = false
 	

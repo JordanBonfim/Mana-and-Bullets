@@ -184,7 +184,8 @@ func take_damage(damage: int) -> void:
 	
 	if hp <= 0:
 		#print("JOGADOR MORREU")
-		get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
+		Messages.game_ended.emit(0, "You have died!")
+		#get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
 
 
 func _check_level_up() -> void:

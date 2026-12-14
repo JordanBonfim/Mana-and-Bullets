@@ -33,6 +33,7 @@ func die() -> void:
 
 	$death_soundplayer.play()
 	Messages.add_xp.emit(xp_drop)
-
+	
 	await $death_soundplayer.finished
+	Messages.game_ended.emit(1, "You have defeated void-watcher!")
 	queue_free()

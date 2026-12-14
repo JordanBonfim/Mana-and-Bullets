@@ -81,3 +81,9 @@ signal game_unpaused()
 
 @warning_ignore("unused_signal")
 signal ammo_changed(ammount)
+
+
+
+# ENDGAME
+@warning_ignore("unused_signal")
+signal game_ended(code: int, text: String)
