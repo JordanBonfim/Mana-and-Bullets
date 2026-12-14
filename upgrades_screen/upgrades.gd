@@ -101,7 +101,7 @@ func _process(delta: float) -> void:
 	pass
 	
 func clear_children_cards() -> void:
-	for child in get_children():
+	#for child in get_children():
 		#print("children:", child)
 	visible = false
 	pass
