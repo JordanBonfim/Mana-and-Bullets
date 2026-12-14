@@ -139,7 +139,7 @@ func _on_fire_cooldown_timeout() -> void:
 #region UPGRADES
 func set_fire_cooldown(percentage: float) -> void:
 	fire_cooldown.wait_time = max(0.05, fire_cooldown.wait_time * (1.0 - percentage / 100.0))
-	print("Tempo de cooldown reduzido para: ", fire_cooldown.wait_time)
+	#print("Tempo de cooldown reduzido para: ", fire_cooldown.wait_time)
 
 
 func increase_piercing(ammount: int) -> void:

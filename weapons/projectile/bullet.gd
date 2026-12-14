@@ -31,14 +31,14 @@ func _process(delta: float) -> void:
 func _on_bullet_lifetime_timeout() -> void:
 	#print("deleting bullet")
 	queue_free()
-	pass # Replace with function body.
 	
 func get_damage() -> float:
 	return bullet_damage
 
 
 func _on_hurt_box_body_entered(body: Node2D) -> void:
-	print(body.get_parent())
+	#print("alguem entrou na bala")
+	#print(body.get_parent())
 	
 	var smoke = smokeScene.instantiate() as GPUParticles2D
 	get_parent().add_child(smoke)
@@ -54,4 +54,3 @@ func _on_hurt_box_body_entered(body: Node2D) -> void:
 	if(piercing_ammount==0):
 		queue_free()
 		
-	print("alguem entrou na bala")

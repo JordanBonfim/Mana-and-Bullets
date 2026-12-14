@@ -109,9 +109,9 @@ func _on_projectile_lifetime_timeout() -> void:
 
 
 func _on_proc_timer_timeout() -> void:
-	print("trying to proc")
+	#print("trying to proc")
 	if(enemies_inside_area_damage.size()>0):
-		print("enemies in range: ", enemies_inside_area_damage)
+		#print("enemies in range: ", enemies_inside_area_damage)
 		var enemy_index = randi_range(0, enemies_inside_area_damage.size()-1)
 		var enemy: Node2D = enemies_inside_area_damage[enemy_index]
 		if(enemy.has_method("take_damage")):

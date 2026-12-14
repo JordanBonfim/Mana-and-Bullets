@@ -66,7 +66,7 @@ func xp_bar_update(new_xp, xp_to_next) -> void:
 	
 func add_heart(ammount: int) -> void:
 	#hearts.append(heart)
-	print("criadno heart")
+	#print("criadno heart")
 	var heart = HEART.instantiate()
 	life_container.add_child(heart)
 	
