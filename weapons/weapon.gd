@@ -32,15 +32,27 @@ const BULLET = preload("uid://c1jarv1c2wevn")
 var ready_to_fire: bool = true
 
 var using_gamepad: bool = false
+var using_touchscreen: bool = false
 #endregion
 
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		using_touchscreen = true
+		using_gamepad = true
+		return
+		
 	if event is InputEventMouseMotion:
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			return
 		using_gamepad = false
+		using_touchscreen = false
 	elif event is InputEventJoypadMotion and abs(event.axis_value) > 0.2:
 		using_gamepad = true
+		
+	
+
 		
 		
 func _ready() -> void:
@@ -58,15 +70,21 @@ func _ready() -> void:
 	Messages.apply_fixed_bullet_damage_upgrade.connect(increase_damage_fixed)
 	Messages.increase_projectiles_ammount_upgrade.connect(increase_projectiles_ammount)
 	Messages.increase_max_ammo_upgrade.connect(increase_max_ammo)
+	
+	
+	if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		using_touchscreen = true
+		using_gamepad = true
 		
 
+var aiming_direction := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
 
 func _process(_delta: float) -> void:
 	
 	
 	aim.visible = true
-	if using_gamepad:
-		var aiming_direction := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
+	if using_gamepad or using_touchscreen:
+		aiming_direction = Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
 		aim_position = global_position+(aiming_direction * aim_radius)
 		if aiming_direction == Vector2.ZERO:
 			aim.visible = false
@@ -86,6 +104,9 @@ func _process(_delta: float) -> void:
 	
 	# Disparo contínuo segurando o botão configurado no Input Map
 	if Input.is_action_pressed("fire") and ready_to_fire:
+		shoot()
+	
+	if aiming_direction != Vector2.ZERO and using_touchscreen and ready_to_fire:
 		shoot()
 
 

@@ -13,6 +13,7 @@ extends CanvasLayer
 @onready var machine_pistol_select: Button = $HBoxContainer/machine_pistol_select
 @onready var shotgun_select: Button = $HBoxContainer/shotgun_select
 @onready var credits_button: Button = $Control/MainMenu/CreditsButton
+@onready var fullscreen_button: Button = $Control/MainMenu/Fullscreen_button
 
 #Weapons menu
 @onready var weapons_menu: HBoxContainer = $WeaponsMenu
@@ -23,6 +24,8 @@ extends CanvasLayer
 @onready var apply_settings_button: Button = %ApplySettingsButton
 @onready var resolution_options: OptionButton = %ResolutionOptions
 @onready var window_mode_options: OptionButton = %WindowModeOptions
+@onready var resolution_label: Label = $Control/SettingsMenu/Hbox2/resolution_label
+@onready var window_mode_label: Label = $Control/SettingsMenu/Hbox/window_mode_label
 
 
 #Credits menu
@@ -58,6 +61,14 @@ func _ready() -> void:
 		resolution_options.add_item(
 			str(resolution.x) + "x" + str(resolution.y)
 		)
+	
+	if (OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")):
+		resolution_options.visible = false
+		window_mode_options.visible = false
+		resolution_label.visible = false
+		window_mode_label.visible = false
+		fullscreen_button.visible = true
+		main_menu.scale*=2
 		
 	window_mode_options.add_item("Windowed")
 	window_mode_options.add_item("Fullscreen")
@@ -79,6 +90,9 @@ func _ready() -> void:
 	# MUDAR NO FUTURO PARA PEGAR DAS CONFIGURAÇÕES SALVAS DO USUÁRIO
 	resolution_options.select(3)
 	window_mode_options.select(1)
+	
+	if(window_mode_options.selected == 1):
+		resolution_options.disabled = true
 	#change_window_mode(1)
 	
 func change_window_mode(index:int) -> void:
@@ -168,3 +182,8 @@ func _on_shotgun_select_pressed() -> void:
 		#player_weapon = Messages.get_player_weapon()
 		weapon_selected_sprite.scale = Vector2(8.0, 8.0)
 		
+
+
+func _on_fullscreen_button_pressed() -> void:
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)

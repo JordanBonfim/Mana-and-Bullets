@@ -16,7 +16,7 @@ grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=1357934167]
 layout_mode = 0
-offset_right = 1920.0
+offset_right = 4525.0
 offset_bottom = 1080.0
 size_flags_horizontal = 3
 color = Color(0, 0, 0, 0.36862746)

@@ -78,3 +78,5 @@ func _on_texture_button_pressed() -> void:
 	#print("Upgrade selecionado: ", upgrade_text)
 	Messages.upgrade_selected.emit()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		Input.set_emulate_mouse_from_touch(false)
