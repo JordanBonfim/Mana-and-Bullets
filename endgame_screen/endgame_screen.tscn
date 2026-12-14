@@ -20,13 +20,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -210.46448
-offset_top = -161.0
-offset_right = 210.46448
-offset_bottom = 161.0
+offset_left = -350.73224
+offset_top = -177.5
+offset_right = 350.73224
+offset_bottom = 177.5
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.36862746)
+color = Color(0, 0, 0, 0.6784314)
 
 [node name="ColorRect" type="ColorRect" parent="EndGameControl" unique_id=152680386]
 layout_mode = 1
@@ -35,19 +35,28 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.0627451)
+color = Color(0, 0, 0, 0.52156866)
 
 [node name="end_game_text" type="Label" parent="EndGameControl" unique_id=686714488]
-layout_mode = 0
-offset_left = 802.0
-offset_top = 435.0
-offset_right = 1117.0
-offset_bottom = 614.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -327.0
+offset_top = -173.0
+offset_right = 327.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "TEXTO END GAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+resize_font_to_fit = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="EndGameControl" unique_id=1786455573]
 layout_mode = 1
