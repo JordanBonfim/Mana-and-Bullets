@@ -18,7 +18,7 @@ size_flags_vertical = 6
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=379668115]
 layout_mode = 0
-offset_right = 1920.0
+offset_right = 4164.0
 offset_bottom = 1080.0
 
 [node name="Control" type="Control" parent="Control" unique_id=694572052]
