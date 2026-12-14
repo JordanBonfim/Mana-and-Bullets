@@ -51,6 +51,7 @@ func _on_hurt_box_body_entered(body: Node2D) -> void:
 	bullet_impact.rotation = rotation
 	
 	piercing_ammount-=1
+	bullet_damage *= 0.5
 	if(piercing_ammount==0):
 		queue_free()
 		

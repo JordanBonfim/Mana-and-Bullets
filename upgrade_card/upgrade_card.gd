@@ -62,10 +62,10 @@ func _on_texture_button_pressed() -> void:
 				Messages.apply_piercing_upgrade.emit(1)
 				
 			1: # Fire rate %
-				Messages.apply_percentage_fire_rate_upgrade.emit(10)
+				Messages.apply_percentage_fire_rate_upgrade.emit(5)
 				
 			2: #  damage increase
-				Messages.apply_percentage_bullet_damage_upgrade.emit(20)
+				Messages.apply_percentage_bullet_damage_upgrade.emit(15)
 				
 			3: #  projectiles increase
 				Messages.increase_projectiles_ammount_upgrade.emit(1)
