@@ -79,7 +79,6 @@ func _ready() -> void:
 	add_child(weapon_instance)
 	
 	for i in range(0,max_hp-1):
-		print("emitindo 1")
 		Messages.add_health.emit(1)
 	
 
@@ -184,8 +183,9 @@ func take_damage(damage: int) -> void:
 	Messages.player_hit.emit(damage)
 	
 	if hp <= 0:
-		print("JOGADOR MORREU")
-		get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
+		#print("JOGADOR MORREU")
+		Messages.game_ended.emit(0, "You have died!")
+		#get_tree().change_scene_to_file("res://title_screen/title_screen.tscn")
 
 
 func _check_level_up() -> void:
@@ -196,8 +196,8 @@ func _check_level_up() -> void:
 		player_xp -= xp_required
 		player_level += 1
 		levels_gained += 1
-		print("emitindo com: player_xp", player_xp)
-		print("emitindo com: xp_to_next_level", player_level)
+		#print("emitindo com: player_xp", player_xp)
+		#print("emitindo com: xp_to_next_level", player_level)
 		Messages.leveled_up.emit(player_level, 1)
 	if levels_gained > 1:
 		Messages.leveled_up.emit(player_level, levels_gained)

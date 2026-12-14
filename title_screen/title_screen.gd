@@ -106,7 +106,7 @@ func change_window_mode(index:int) -> void:
 func change_window_resolution(index:int) -> void:
 	var selected_index = resolution_options.selected
 	var resolution = resolutions[selected_index]
-	print("changing resolution to:", resolution)
+	#print("changing resolution to:", resolution)
 	DisplayServer.window_set_size(resolution)
 		
 

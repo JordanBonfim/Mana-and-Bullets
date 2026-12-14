@@ -10,14 +10,6 @@ func _ready() -> void:
 
 	super._ready()
 
-
-func _on_player_detector_body_entered(body: Node2D) -> void:
-	Player.set_player_health(Player.hp - damage_to_player)
-
-
-func _on_attack_detector_body_entered(body: Node2D) -> void:
-	get_tree().reload_current_scene()
-
 func get_melee_damage() -> int:
 	return damage_to_player
 	

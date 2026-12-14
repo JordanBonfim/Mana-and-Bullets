@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dtd22g33yyuvv"]
+
+[ext_resource type="Script" uid="uid://ce5kx56qqdhko" path="res://endgame_screen/endgame_screen.gd" id="1_p4xq3"]
+
+[node name="EndgameScreen" type="CanvasLayer" unique_id=1641364314]
+script = ExtResource("1_p4xq3")
+
+[node name="EndGameControl" type="Control" parent="." unique_id=208495518]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="EndGameControl" unique_id=1874756871]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.73224
+offset_top = -177.5
+offset_right = 350.73224
+offset_bottom = 177.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6784314)
+
+[node name="ColorRect" type="ColorRect" parent="EndGameControl" unique_id=152680386]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.52156866)
+
+[node name="end_game_text" type="Label" parent="EndGameControl" unique_id=686714488]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -327.0
+offset_top = -173.0
+offset_right = 327.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "TEXTO END GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+resize_font_to_fit = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EndGameControl" unique_id=1786455573]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -13.0
+offset_right = 157.77539
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="back_to_menu_button" type="Button" parent="EndGameControl/VBoxContainer" unique_id=1731077837]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Main menu"
+
+[connection signal="pressed" from="EndGameControl/VBoxContainer/back_to_menu_button" to="." method="_on_back_to_menu_button_pressed"]

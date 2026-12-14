@@ -177,7 +177,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			0: # Fireball
 				status_effects["burning"] = parent.get_burning_time()
 				status_effects_ammount["burning"] = parent.get_burning_damage()
-				print("Burning ", parent.get_burning_damage())
+				#print("Burning ", parent.get_burning_damage())
 				burning_damage_timer = 0.0
 				
 			1: # Ice-shard

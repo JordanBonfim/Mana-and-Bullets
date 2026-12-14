@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://bubfftbvlcisu"]
+
+[ext_resource type="Script" uid="uid://bxgdh1nars2e6" path="res://Enemy/BOSS/voidwatcher/void_watcher.gd" id="1_ma85v"]
+[ext_resource type="Shader" uid="uid://bdl2h3e55bh6x" path="res://Enemy/ultra_mage/hit_flash.gdshader" id="2_4i647"]
+[ext_resource type="Texture2D" uid="uid://bsiexuh05xklc" path="res://Enemy/BOSS/voidwatcher/sprites/void_watcher_sheet.png" id="3_4i647"]
+[ext_resource type="AudioStream" uid="uid://bsldk830wpmpu" path="res://Audio/slime_kill.wav" id="4_glj22"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n5732"]
+resource_local_to_scene = true
+shader = ExtResource("2_4i647")
+shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
+shader_parameter/hit_flash_on = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjk5h"]
+size = Vector2(84.25, 109.25)
+
+[sub_resource type="Animation" id="Animation_i64ad"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_fmjot"]
+resource_name = "hit"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h55f7"]
+_data = {
+&"RESET": SubResource("Animation_i64ad"),
+&"hit": SubResource("Animation_fmjot")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+radius = 35.089172
+
+[sub_resource type="Animation" id="Animation_4i647"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_w3amq"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_glj22"]
+_data = {
+&"RESET": SubResource("Animation_4i647"),
+&"walk": SubResource("Animation_w3amq")
+}
+
+[node name="void_watcher" type="CharacterBody2D" unique_id=342270267]
+z_index = 24
+scale = Vector2(4, 4)
+collision_layer = 4
+collision_mask = 12
+script = ExtResource("1_ma85v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=538671649]
+material = SubResource("ShaderMaterial_n5732")
+scale = Vector2(2, 2)
+texture = ExtResource("3_4i647")
+hframes = 4
+
+[node name="Area2D" type="Area2D" parent="." unique_id=590398513]
+collision_layer = 4
+collision_mask = 40
+
+[node name="Hurt_box" type="CollisionShape2D" parent="Area2D" unique_id=1403552380]
+position = Vector2(0.75, 0.125)
+shape = SubResource("RectangleShape2D_sjk5h")
+
+[node name="death_soundplayer" type="AudioStreamPlayer" parent="." unique_id=1115558541]
+stream = ExtResource("4_glj22")
+volume_db = -12.772
+
+[node name="HitFlashAnimation" type="AnimationPlayer" parent="." unique_id=536937575]
+libraries/ = SubResource("AnimationLibrary_h55f7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1206306805]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_riqys")
+
+[node name="DamageNumberPosition" type="Node2D" parent="." unique_id=583352202]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=206957688]
+libraries/ = SubResource("AnimationLibrary_glj22")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

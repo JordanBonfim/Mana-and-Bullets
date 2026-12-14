@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://bmwl7jq3ijyca" path="res://background/tilemap2.png" id="1_sjb42"]
 [ext_resource type="PackedScene" uid="uid://7ap4afqyu0nh" path="res://player/Player.tscn" id="2_pdtm5"]
 [ext_resource type="PackedScene" uid="uid://cpb0clokm4i7r" path="res://enemy_spawner/Enemy_spawner.tscn" id="3_b3oru"]
-[ext_resource type="PackedScene" uid="uid://bskrtlj4ec1fy" path="res://Enemy/cyan_slime/cyan_slime.tscn" id="4_ua5ty"]
-[ext_resource type="PackedScene" uid="uid://c3ixwmpe3bgoe" path="res://Enemy/ultra_mage/ultra_mage.tscn" id="5_61w3m"]
+[ext_resource type="PackedScene" uid="uid://bubfftbvlcisu" path="res://Enemy/BOSS/voidwatcher/void_watcher.tscn" id="4_lf3p4"]
 [ext_resource type="PackedScene" uid="uid://dqvoafn6r7d0l" path="res://00_global/player_hud/hud.tscn" id="6_pdpul"]
 [ext_resource type="AudioStream" uid="uid://wuhg8mcwc5bq" path="res://Audio/rock2.wav" id="7_8hd6v"]
 [ext_resource type="Script" uid="uid://bvpe22jvossyt" path="res://levels/audio_stream_player.gd" id="9_lf3p4"]
 [ext_resource type="PackedScene" uid="uid://cfn0l2153nvw" path="res://upgrades_screen/upgrades.tscn" id="9_omn1t"]
+[ext_resource type="PackedScene" uid="uid://dtd22g33yyuvv" path="res://endgame_screen/endgame_screen.tscn" id="11_yydhl"]
 [ext_resource type="PackedScene" uid="uid://df3duceytgi5y" path="res://pause_screen/pause_screen.tscn" id="12_bekh1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pdtm5"]
@@ -232,8 +232,7 @@ tile_set = SubResource("TileSet_g5uo4")
 [node name="EnemySpawner" parent="." unique_id=1349388475 node_paths=PackedStringArray("target") instance=ExtResource("3_b3oru")]
 scale = Vector2(0.25, 0.25)
 target = NodePath("../Player")
-cyan_slime = ExtResource("4_ua5ty")
-ultra_mage = ExtResource("5_61w3m")
+void_watcher = ExtResource("4_lf3p4")
 
 [node name="Hud" parent="." unique_id=1555987361 instance=ExtResource("6_pdpul")]
 
@@ -247,13 +246,13 @@ volume_db = -14.565
 autoplay = true
 script = ExtResource("9_lf3p4")
 
-[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=163849276]
-scale = Vector2(2, 2)
-
 [node name="Upgrades" parent="." unique_id=835589319 instance=ExtResource("9_omn1t")]
 visible = false
 
 [node name="PauseScreen" parent="." unique_id=1770321638 instance=ExtResource("12_bekh1")]
+visible = false
+
+[node name="EndgameScreen" parent="." unique_id=1641364314 instance=ExtResource("11_yydhl")]
 visible = false
 
 [connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

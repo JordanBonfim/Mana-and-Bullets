@@ -20,6 +20,10 @@ const BULLET = preload("uid://c1jarv1c2wevn")
 @export var last_aim_direction: Vector2
 @export var aim_position: Vector2
 
+@export var magazine_size: int = 9
+@export var currentAmmo: int = 9
+@export var bullets_consumed_per_shot: int = 1
+
 @onready var muzzle: Marker2D = $muzzle
 @onready var fire_cooldown: Timer = $fire_cooldown
 @onready var firing_soundplayer: AudioStreamPlayer = $firing_soundplayer
@@ -53,7 +57,7 @@ func _ready() -> void:
 	Messages.apply_percentage_bullet_damage_upgrade.connect(increase_damage_percentage)
 	Messages.apply_fixed_bullet_damage_upgrade.connect(increase_damage_fixed)
 	Messages.increase_projectiles_ammount_upgrade.connect(increase_projectiles_ammount)
-
+	Messages.increase_max_ammo_upgrade.connect(increase_max_ammo)
 		
 
 
@@ -139,7 +143,7 @@ func _on_fire_cooldown_timeout() -> void:
 #region UPGRADES
 func set_fire_cooldown(percentage: float) -> void:
 	fire_cooldown.wait_time = max(0.05, fire_cooldown.wait_time * (1.0 - percentage / 100.0))
-	print("Tempo de cooldown reduzido para: ", fire_cooldown.wait_time)
+	#print("Tempo de cooldown reduzido para: ", fire_cooldown.wait_time)
 
 
 func increase_piercing(ammount: int) -> void:
@@ -160,4 +164,10 @@ func increase_projectiles_ammount(ammount: int) -> void:
 	else:
 		bullet_spread += 0.12
 	projectiles_count += ammount
+
+func increase_max_ammo(ammount: int) -> void:
+	magazine_size += ammount
+	currentAmmo = magazine_size
+	Messages.ammo_changed.emit(currentAmmo,magazine_size)
+	
 #endregion
